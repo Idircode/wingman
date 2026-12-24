@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WingMan: AI assistant for your email, calendar and notes</title>
+<meta name="description" content="Ask WingMan to draft replies, plan your week or move a meeting, by text or voice. Nothing is sent and no one is invited without your confirmation.">
+<meta property="og:title" content="WingMan: AI assistant for your email, calendar and notes">
+<meta property="og:description" content="Nothing is sent and no one is invited without your confirmation.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="wingo.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="brand" href="./" aria-label="WingMan, home">
+    <img class="mascot" src="mascot.svg" alt="" width="49" height="34">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="wordmark-white.svg">
+      <img class="word" src="wordmark.svg" alt="" width="93" height="20">
+    </picture>
+  </a>
+  <nav aria-label="Main">
+    <a href="privacy.html">Privacy</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div>
+      <h1>Clear your email and calendar by asking.</h1>
+      <p class="lead">WingMan is a personal assistant that reads, drafts and schedules for you, in writing or by voice. Nothing is sent and no one is invited without your confirmation.</p>
+      <p class="cta"><a class="button" href="mailto:idir.nimgharen@student-cs.fr?subject=WingMan%20access">Request access</a></p>
+      <p class="note">Web, Mac, Windows and iPhone. Bring your own AI model key.</p>
+    </div>
+    <figure>
+      <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/hero-dark.webp">
+          <img class="shot" src="img/hero-light.webp" width="860" height="1490" alt="A WingMan plan with two operations: create the event “Coffee with Claire” and send Claire a reply. Buttons: Confirm, Adjust, Cancel.">
+        </picture>
+      <figcaption>“Set up a coffee with Claire on Thursday and tell her.” Shown with sample data.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap">
+    <h2>One sentence instead of five tabs</h2>
+    <p class="lead">Finding the thread, checking the calendar, writing the reply, sending the invite: small chores that eat the morning. Say what you want, and WingMan prepares all of it.</p>
+    <ol class="steps">
+      <li><h3>Connect</h3><p>Link your mail and calendar: Google, Microsoft, iCloud or Yahoo.</p></li>
+      <li><h3>Ask</h3><p>Type or talk, the way you would to a colleague.</p></li>
+      <li><h3>Confirm</h3><p>Read the plan, adjust it if needed, and let it run.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap" aria-labelledby="examples">
+    <h2 id="examples">What you can hand over</h2>
+    <div class="example">
+      <div>
+        <h3>Prepare the week</h3>
+        <p class="ask">“Prepare my week”</p>
+        <p>See what is coming and who is waiting for you. Time to prepare and draft replies arrive together, in one plan.</p>
+      </div>
+      <figure>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/week-dark.webp">
+          <img class="shot" src="img/week-light.webp" width="860" height="1542" loading="lazy" alt="A plan that books preparation time on the calendar and drafts a reply.">
+        </picture>
+      </figure>
+    </div>
+    <div class="example">
+      <div>
+        <h3>Answer an email</h3>
+        <p class="ask">“Reply to Claire: the rain plan is confirmed”</p>
+        <p>Get the reply written, with recipient and full text in front of you before it leaves.</p>
+      </div>
+      <figure>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/reply-dark.webp">
+          <img class="shot" src="img/reply-light.webp" width="860" height="1083" loading="lazy" alt="A plan to send an email to Claire, showing the full message.">
+        </picture>
+      </figure>
+    </div>
+    <div class="example">
+      <div>
+        <h3>Move a meeting</h3>
+        <p class="ask">“Move the design review to Thursday morning”</p>
+        <p>WingMan finds a free slot, shows the old and new times, and tells you who will be notified.</p>
+      </div>
+      <figure>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/move-dark.webp">
+          <img class="shot" src="img/move-light.webp" width="860" height="687" loading="lazy" alt="A plan to move the design review, notifying everyone invited.">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap split">
+    <div>
+      <h2>You keep the last word</h2>
+      <p class="lead">Before an email goes out or a guest is notified, you see exactly what will happen. Sending asks twice.</p>
+      <p>Your confirmation covers that exact version of the plan. A “yes” typed in the chat does not count.</p>
+    </div>
+    <figure>
+      <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/confirm-dark.webp">
+          <img class="shot" src="img/confirm-light.webp" width="856" height="204" loading="lazy" alt="Second confirmation: “Offsite budget” can’t be taken back. Go ahead?">
+        </picture>
+    </figure>
+  </section>
+
+  <section class="wrap faq">
+    <h2>Questions</h2>
+    <dl>
+      <div><dt>Where can I use it?</dt><dd>In your browser, and in the apps for Mac, Windows and iPhone.</dd></div>
+      <div><dt>Which accounts work?</dt><dd>Google, Microsoft, iCloud and Yahoo.</dd></div>
+      <div><dt>Which AI model does it use?</dt><dd>The one you choose, with your own API key: OpenAI, Anthropic, Google or DeepSeek.</dd></div>
+      <div><dt>What happens to my mail?</dt><dd>WingMan reads it from your provider and keeps no copy of your mailbox. The details are on the <a href="privacy.html">privacy page</a>.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap final">
+    <div class="wingo" role="img" aria-label="Wingo, the WingMan mascot, listening">
+      <div class="wingo-listening">
+        <img class="l-shadow" src="wingo/shadow.svg" alt="">
+        <img class="l-wing-left" src="wingo/wing-left.svg" alt="">
+        <img class="l-wing-right" src="wingo/wing-right.svg" alt="">
+        <img class="l-body" src="wingo/body.svg" alt="">
+        <img class="l-body-blink" src="wingo/body-blink.svg" alt="">
+      </div>
+    </div>
+    <h2>Wingo is listening</h2>
+    <p class="lead">What would you hand over first?</p>
+    <p class="cta"><a class="button" href="mailto:idir.nimgharen@student-cs.fr?subject=WingMan%20access">Request access</a></p>
+    <p class="note"><a href="mailto:idir.nimgharen@student-cs.fr">idir.nimgharen@student-cs.fr</a></p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><a href="privacy.html">Privacy</a><a href="mailto:idir.nimgharen@student-cs.fr">Contact</a></p>
+  <p>WingMan is an independent project, not affiliated with OpenAI, Anthropic, Google, Microsoft, Yahoo or Apple.</p>
+</footer>
+</body>
+</html>

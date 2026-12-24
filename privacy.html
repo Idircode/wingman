@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — WingMan</title>
+<meta name="description" content="What WingMan reads, stores and sends to third parties, and how to disconnect.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="brand" href="./" aria-label="WingMan, home">
+    <img class="mascot" src="mascot.svg" alt="" width="49" height="34">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="wordmark-white.svg">
+      <img class="word" src="wordmark.svg" alt="" width="93" height="20">
+    </picture>
+  </a>
+  <nav aria-label="Main">
+    <a href="./">Home</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+<article class="narrow">
+  <h1>Privacy</h1>
+  <p class="lead">This page describes what WingMan reads, keeps and shares.</p>
+  <p class="status">Last updated: 24 December 2026</p>
+
+  <h2>Who runs it</h2>
+  <p>Each user has a separate WingMan instance on a virtual server rented from OVHcloud and run by the developer of WingMan. Because the developer administers that server, they are technically able to read what is stored on it, including your API keys while the service is running.</p>
+
+  <h2>What WingMan reads</h2>
+  <p>Only from the accounts and folders you connect, and to answer a request or run something you set up:</p>
+  <ul>
+    <li>emails, including attachments when needed;</li>
+    <li>calendars and events;</li>
+    <li>notes, and files you attach to a conversation.</li>
+  </ul>
+  <p>For Google, WingMan asks for these permissions: <code>calendar.calendarlist.readonly</code>, <code>calendar.events</code>, <code>calendar.events.freebusy</code>, <code>gmail.modify</code> and <code>gmail.compose</code>. It does not ask for the permission that allows permanent deletion of mail; “delete” means move to trash.</p>
+
+  <h2>What is stored</h2>
+  <p>WingMan does not keep a copy of your mailbox: it reads messages from your provider when needed, and removes the text of the messages it reads before saving its activity log. It does store:</p>
+  <ul>
+    <li>your conversations, including anything an answer quotes or summarizes from your mail or calendar;</li>
+    <li>the sender, recipients and subject of messages it looked at;</li>
+    <li>plans, with the full text of the drafts and emails they contain;</li>
+    <li>daily briefings, suggestions and task titles built from mail and calendar;</li>
+    <li>a cached copy of your calendars and events;</li>
+    <li>your notes, WingMan’s memory notes, files you attach, and your automations and their logs;</li>
+    <li>technical records of each request (activity log, usage counts), your sign-in data and any feedback you send.</li>
+  </ul>
+  <p>Audio from dictation and calls is not kept.</p>
+  <h3>Protection</h3>
+  <p>Account tokens and API keys are stored in an encrypted file. Backups and feedback are encrypted. The database, notes and attached files are <strong>not</strong> encrypted on the server’s disk; they are protected by file permissions.</p>
+  <h3>How long</h3>
+  <p>Your data stays until you delete it or ask for your instance to be removed. Feedback is deleted after 90 days. The server also keeps recent encrypted backups.</p>
+
+  <h2>What is sent to third parties</h2>
+  <ul>
+    <li><strong>The AI provider you choose</strong> (OpenAI, Anthropic, Google or DeepSeek): your messages, conversation history, memory notes, and the mail, calendar, note and file content needed to answer. If WingMan searches the web, the search goes through that provider.</li>
+    <li><strong>ElevenLabs or OpenAI, for voice</strong>: your audio for dictation and calls, and the text of spoken replies. In dictation your browser may send audio to them directly.</li>
+    <li><strong>TypeSafe</strong>, a service that helps choose tools and assess the risk of a plan: your request, conversation history and, to assess a plan, the plan and the information behind it.</li>
+    <li><strong>Your mail and calendar providers</strong> (Google, Microsoft, Apple iCloud, Yahoo), as needed to read and apply changes.</li>
+    <li><strong>Telegram, only if you link it</strong>: your messages and WingMan’s replies, including plans and the email text in them.</li>
+    <li><strong>A mailing-list sender</strong>, only when you confirm an unsubscribe.</li>
+    <li><strong>Google Fonts</strong>: the app (not this website) loads a font from Google, which therefore sees your IP address.</li>
+  </ul>
+  <p>Each provider handles what it receives under its own terms. WingMan contains no advertising, analytics or crash-reporting tracker.</p>
+
+  <h2>Disconnect and delete</h2>
+  <p>Remove an account in <strong>Settings › Accounts</strong>.</p>
+  <ul>
+    <li><strong>Google:</strong> WingMan asks Google to revoke its access and deletes the token. You can check in your <a href="https://myaccount.google.com/permissions">Google Account permissions</a>.</li>
+    <li><strong>Microsoft:</strong> WingMan deletes its token. To revoke the permission itself, remove WingMan from your Microsoft account.</li>
+    <li><strong>iCloud and Yahoo:</strong> WingMan deletes the app password. Also delete it in your Apple or Yahoo account.</li>
+  </ul>
+  <p>Disconnecting clears the calendar cache but does <strong>not</strong> delete your conversations, plans, memory or notes. You can delete conversations, memory notes, notes and automations in the app.</p>
+  <p>To have your account and all its data removed, write to the address below. Encrypted backups made earlier may remain on the server; you can ask for them to be deleted too.</p>
+
+  <h2>This website</h2>
+  <p>No cookies, trackers or external scripts or fonts. It is hosted on GitHub Pages, and GitHub may log visitors’ IP addresses.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p><a href="mailto:idir.nimgharen@student-cs.fr">idir.nimgharen@student-cs.fr</a></p>
+</article>
+</main>
+
+<footer class="wrap">
+  <p><a href="./">Home</a></p>
+  <p>WingMan is an independent project. It is not affiliated with or endorsed by OpenAI, Anthropic, Google, Microsoft, Yahoo or Apple.</p>
+</footer>
+</body>
+</html>
