@@ -142,14 +142,12 @@ a { color: var(--accent-text); text-underline-offset: 0.2em; }
 .hero__sky::after { content: ""; position: absolute; left: 50%; top: 46%; width: min(1100px, 120vw); height: 720px; translate: -50% -30%; background: radial-gradient(closest-side, var(--glow), transparent 100%); }
 .hero__copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .hero h1 { max-width: 15ch; }
-.hero .lead { margin: 24px 0 32px; max-width: 34em; }
+.hero .lead { margin: 24px 0 0; max-width: 34em; }
 
-.hero__cta { min-height: 52px; padding: 0 30px; }
 .join__status { margin: 0; font-size: 0.875rem; color: var(--muted); }
 .join__status:empty { display: none; }
 .join__status[data-tone="bad"] { color: var(--danger); }
 .join__status[data-tone="ok"] { color: var(--ok); }
-.hero .note { margin-top: 16px; }
 
 /* Load-in of what is already on screen. */
 .rise { animation: rise 0.8s var(--ease) both; }
