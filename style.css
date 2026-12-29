@@ -144,13 +144,9 @@ a { color: var(--accent-text); text-underline-offset: 0.2em; }
 .hero h1 { max-width: 15ch; }
 .hero .lead { margin: 24px 0 32px; max-width: 34em; }
 
-.join { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; width: min(100%, 480px); padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); text-align: left; transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease); }
-.join:focus-within { border-color: var(--focus); box-shadow: 0 0 0 4px var(--accent-soft); }
-.join input { min-width: 0; min-height: 48px; padding: 0 18px; border: 0; background: transparent; color: var(--text); font: 1rem var(--sans); }
-.join input:focus { outline: none; }
-.join__status { grid-column: 1 / -1; margin: 0; font-size: 0.875rem; color: var(--muted); }
+.hero__cta { min-height: 52px; padding: 0 30px; }
+.join__status { margin: 0; font-size: 0.875rem; color: var(--muted); }
 .join__status:empty { display: none; }
-.join .join__status { padding: 4px 18px 6px; }
 .join__status[data-tone="bad"] { color: var(--danger); }
 .join__status[data-tone="ok"] { color: var(--ok); }
 .hero .note { margin-top: 16px; }
@@ -394,9 +390,6 @@ textarea.plan__body { width: 100%; resize: vertical; background: var(--bg); colo
 @media (max-width: 620px) {
   .works { grid-template-columns: minmax(0, 1fr); }
   .works > div { padding: 16px; }
-  .join { grid-template-columns: minmax(0, 1fr); border-radius: var(--radius-lg); }
-  .join input { text-align: center; }
-  .join .join__status { text-align: center; }
   .window__bar { padding: 10px; }
   .window__title { display: none; }
   .window__bar .segmented { width: 100%; }
