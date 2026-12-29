@@ -2,145 +2,416 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://formspree.io; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WingMan: AI assistant for your email, calendar and notes</title>
-<meta name="description" content="Ask WingMan to draft replies, plan your week or move a meeting, by text or voice. Nothing is sent and no one is invited without your confirmation.">
-<meta property="og:title" content="WingMan: AI assistant for your email, calendar and notes">
-<meta property="og:description" content="Nothing is sent and no one is invited without your confirmation.">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>WingMan: an AI assistant that shows you the plan first</title>
+<meta name="description" content="Ask WingMan to draft replies, move a meeting or prepare your week. You read the plan, then you confirm. Nothing is sent and nobody is invited before that.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://idircode.github.io/wingman/">
+<meta property="og:title" content="WingMan: clear your email and calendar by asking">
+<meta property="og:description" content="You read the plan, then you confirm. Built by Idir Nimgharen.">
+<meta property="og:image" content="https://idircode.github.io/wingman/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="wingo.css">
+<script src="app.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top wrap">
-  <a class="brand" href="./" aria-label="WingMan, home">
-    <img class="mascot" src="mascot.svg" alt="" width="49" height="34">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="wordmark-white.svg">
-      <img class="word" src="wordmark.svg" alt="" width="93" height="20">
-    </picture>
-  </a>
-  <nav aria-label="Main">
-    <a href="privacy.html">Privacy</a>
-  </nav>
+
+<header class="nav" data-nav>
+  <div class="wrap nav__row">
+    <a class="brand" href="./" aria-label="WingMan, home">
+      <picture class="only-light"><source srcset="mascot.svg" media="(prefers-reduced-motion: reduce)"><img class="brand__mascot" src="wingo.gif" alt="" width="53" height="34"></picture>
+      <picture class="only-dark"><source srcset="mascot.svg" media="(prefers-reduced-motion: reduce)"><img class="brand__mascot" src="wingo-dark.gif" alt="" width="53" height="34"></picture>
+      <img class="brand__word only-light" src="wordmark.svg" alt="" width="93" height="20">
+      <img class="brand__word only-dark" src="wordmark-white.svg" alt="" width="93" height="20">
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#control">How it works</a>
+      <a href="#tour">Product</a>
+      <a href="#builder">Built by</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <div class="nav__end">
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+        <svg class="only-light" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="only-dark" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="button button--small" href="#waitlist">Join the waitlist</a>
+    </div>
+  </div>
 </header>
 
 <main id="main">
-  <section class="hero wrap">
-    <div>
-      <h1>Clear your email and calendar by asking.</h1>
-      <p class="lead">WingMan is a personal assistant that reads, drafts and schedules for you, in writing or by voice. Nothing is sent and no one is invited without your confirmation.</p>
-      <p class="cta"><a class="button" href="mailto:idir.nimgharen@student-cs.fr?subject=WingMan%20access">Request access</a></p>
-      <p class="note">Web, Mac, Windows and iPhone. Bring your own AI model key.</p>
-    </div>
-    <figure>
-      <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="img/hero-dark.webp">
-          <img class="shot" src="img/hero-light.webp" width="860" height="1490" alt="A WingMan plan with two operations: create the event “Coffee with Claire” and send Claire a reply. Buttons: Confirm, Adjust, Cancel.">
-        </picture>
-      <figcaption>“Set up a coffee with Claire on Thursday and tell her.” Shown with sample data.</figcaption>
-    </figure>
-  </section>
 
-  <section class="wrap">
-    <h2>One sentence instead of five tabs</h2>
-    <p class="lead">Finding the thread, checking the calendar, writing the reply, sending the invite: small chores that eat the morning. Say what you want, and WingMan prepares all of it.</p>
-    <ol class="steps">
-      <li><h3>Connect</h3><p>Link your mail and calendar: Google, Microsoft, iCloud or Yahoo.</p></li>
-      <li><h3>Ask</h3><p>Type or talk, the way you would to a colleague.</p></li>
-      <li><h3>Confirm</h3><p>Read the plan, adjust it if needed, and let it run.</p></li>
-    </ol>
-  </section>
-
-  <section class="wrap" aria-labelledby="examples">
-    <h2 id="examples">What you can hand over</h2>
-    <div class="example">
-      <div>
-        <h3>Prepare the week</h3>
-        <p class="ask">“Prepare my week”</p>
-        <p>See what is coming and who is waiting for you. Time to prepare and draft replies arrive together, in one plan.</p>
-      </div>
-      <figure>
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="img/week-dark.webp">
-          <img class="shot" src="img/week-light.webp" width="860" height="1542" loading="lazy" alt="A plan that books preparation time on the calendar and drafts a reply.">
-        </picture>
-      </figure>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__sky" aria-hidden="true"></div>
+    <div class="wrap hero__copy">
+      <p class="eyebrow rise">Personal assistant for email and calendar</p>
+      <h1 class="rise rise--2">Clear your email and calendar <span class="accent">by asking.</span></h1>
+      <p class="lead rise rise--3">WingMan reads what it needs, writes the replies and the calendar changes, and shows you the plan. Nothing is sent and nobody is invited until you confirm.</p>
+      <form class="join rise rise--4" data-waitlist="hero" novalidate>
+        <label class="visually-hidden" for="hero-email">Your email address</label>
+        <input id="hero-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="hero-status">
+        <button class="button" type="submit">Join the waitlist</button>
+        <p class="join__status" id="hero-status" role="status" data-status></p>
+      </form>
+      <p class="note rise rise--4">Free for now. You bring your own AI model key.</p>
     </div>
-    <div class="example">
-      <div>
-        <h3>Answer an email</h3>
-        <p class="ask">“Reply to Claire: the rain plan is confirmed”</p>
-        <p>Get the reply written, with recipient and full text in front of you before it leaves.</p>
-      </div>
-      <figure>
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="img/reply-dark.webp">
-          <img class="shot" src="img/reply-light.webp" width="860" height="1083" loading="lazy" alt="A plan to send an email to Claire, showing the full message.">
-        </picture>
-      </figure>
-    </div>
-    <div class="example">
-      <div>
-        <h3>Move a meeting</h3>
-        <p class="ask">“Move the design review to Thursday morning”</p>
-        <p>WingMan finds a free slot, shows the old and new times, and tells you who will be notified.</p>
-      </div>
-      <figure>
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="img/move-dark.webp">
-          <img class="shot" src="img/move-light.webp" width="860" height="687" loading="lazy" alt="A plan to move the design review, notifying everyone invited.">
-        </picture>
-      </figure>
-    </div>
-  </section>
 
-  <section class="wrap split">
-    <div>
-      <h2>You keep the last word</h2>
-      <p class="lead">Before an email goes out or a guest is notified, you see exactly what will happen. Sending asks twice.</p>
-      <p>Your confirmation covers that exact version of the plan. A “yes” typed in the chat does not count.</p>
-    </div>
-    <figure>
-      <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="img/confirm-dark.webp">
-          <img class="shot" src="img/confirm-light.webp" width="856" height="204" loading="lazy" alt="Second confirmation: “Offsite budget” can’t be taken back. Go ahead?">
-        </picture>
-    </figure>
-  </section>
-
-  <section class="wrap faq">
-    <h2>Questions</h2>
-    <dl>
-      <div><dt>Where can I use it?</dt><dd>In your browser, and in the apps for Mac, Windows and iPhone.</dd></div>
-      <div><dt>Which accounts work?</dt><dd>Google, Microsoft, iCloud and Yahoo.</dd></div>
-      <div><dt>Which AI model does it use?</dt><dd>The one you choose, with your own API key: OpenAI, Anthropic, Google or DeepSeek.</dd></div>
-      <div><dt>What happens to my mail?</dt><dd>WingMan reads it from your provider and keeps no copy of your mailbox. The details are on the <a href="privacy.html">privacy page</a>.</dd></div>
-    </dl>
-  </section>
-
-  <section class="wrap final">
-    <div class="wingo" role="img" aria-label="Wingo, the WingMan mascot, listening">
-      <div class="wingo-listening">
-        <img class="l-shadow" src="wingo/shadow.svg" alt="">
-        <img class="l-wing-left" src="wingo/wing-left.svg" alt="">
-        <img class="l-wing-right" src="wingo/wing-right.svg" alt="">
-        <img class="l-body" src="wingo/body.svg" alt="">
-        <img class="l-body-blink" src="wingo/body-blink.svg" alt="">
+    <div class="wrap stage-wrap rise rise--5">
+      <div class="stage" data-demo>
+        <div class="window">
+          <div class="window__bar">
+            <span class="window__title">Try it</span>
+            <div class="segmented" role="group" aria-label="Example requests" data-demo-tabs>
+              <span class="segmented__pill" aria-hidden="true"></span>
+              <button type="button" data-scenario="coffee" aria-pressed="true">Set up a coffee</button>
+              <button type="button" data-scenario="move" aria-pressed="false">Move a meeting</button>
+              <button type="button" data-scenario="reply" aria-pressed="false">Answer an email</button>
+            </div>
+          </div>
+          <div class="window__grid">
+            <div class="window__chat">
+              <div class="window__turn" data-demo-chat></div>
+              <div class="stage__mascot">
+                <div class="wingo wingo--md" data-wingo="idle" data-demo-wingo role="img" aria-label="Wingo, the WingMan mascot"></div>
+                <p class="stage__say" data-demo-say aria-live="polite">Pick a request and watch.</p>
+              </div>
+            </div>
+            <div class="window__body" data-demo-body>
+              <noscript>
+                <img class="shot" src="img/chat-light.webp" width="1600" height="1375" alt="A WingMan plan with two operations: create the event Coffee with Claire and send Claire an email.">
+              </noscript>
+            </div>
+          </div>
+        </div>
+        <p class="stage__caption">Interactive demo with sample data. Nothing leaves this page.</p>
       </div>
     </div>
-    <h2>Wingo is listening</h2>
-    <p class="lead">What would you hand over first?</p>
-    <p class="cta"><a class="button" href="mailto:idir.nimgharen@student-cs.fr?subject=WingMan%20access">Request access</a></p>
-    <p class="note"><a href="mailto:idir.nimgharen@student-cs.fr">idir.nimgharen@student-cs.fr</a></p>
+  </section>
+
+  <!-- Works with -->
+  <section class="wrap works" aria-label="What WingMan works with" data-reveal>
+    <div><h2 class="label">Your accounts</h2><p>Google · Microsoft · iCloud · Yahoo</p></div>
+    <div><h2 class="label">Your devices</h2><p>Web · Mac · Windows · iPhone · Telegram</p></div>
+    <div><h2 class="label">Your model</h2><p>Anthropic · OpenAI · Google · DeepSeek</p></div>
+  </section>
+
+  <!-- Control -->
+  <section class="section control" id="control" aria-labelledby="control-title">
+    <div class="wrap">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">How it works</p>
+        <h2 id="control-title">You keep the last word</h2>
+        <p class="lead">Every send, every invite and every change arrives as a plan you can read. Here is what it tells you before anything is sent.</p>
+      </header>
+
+      <div class="explain">
+        <ol class="explain__steps">
+          <li class="explain__step" data-focus="who">
+            <h3>Who it goes to</h3>
+            <p>Recipients, subject and the full text of the email, exactly as they will leave your mailbox.</p>
+          </li>
+          <li class="explain__step" data-focus="notify">
+            <h3>Who gets notified</h3>
+            <p>Creating a slot for yourself is quiet. Inviting someone is not, and the plan says so.</p>
+          </li>
+          <li class="explain__step" data-focus="risk">
+            <h3>Whether it can be undone</h3>
+            <p>Each operation carries its own risk line. A sent email is marked as final.</p>
+          </li>
+          <li class="explain__step" data-focus="confirm">
+            <h3>Your click, on that version</h3>
+            <p>Confirm covers the exact plan you read. A “yes” typed in the chat does not count, and anything final asks a second time.</p>
+          </li>
+        </ol>
+
+        <div class="explain__card">
+          <div class="plan plan--static" data-explain-card role="img" aria-label="Example plan: create the event Coffee with Claire, notifying no one, and send Claire an email that cannot be undone.">
+            <div class="plan__head"><span class="plan__title">Plan · 2 operations</span><span class="plan__state">Awaiting your approval</span></div>
+            <div class="plan__op" data-kind="add">
+              <span class="plan__verb">1 · Create · Calendar</span>
+              <span class="plan__subject"><span class="mark" data-kind="add">+</span>Coffee with Claire</span>
+              <dl class="plan__fields">
+                <dt>When</dt><dd>Thu 14 Jan, 10:00–11:00</dd>
+                <dt data-part="notify">Notifies</dt><dd data-part="notify">No one</dd>
+                <dt data-part="risk">Risk</dt><dd data-part="risk">Can be undone</dd>
+              </dl>
+            </div>
+            <div class="plan__op" data-kind="add">
+              <span class="plan__verb">2 · Send email · Mail</span>
+              <span class="plan__subject"><span class="mark" data-kind="add">+</span>Coffee on Thursday?</span>
+              <dl class="plan__fields">
+                <dt data-part="who">To</dt><dd data-part="who">Claire Martin</dd>
+                <dt data-part="risk">Risk</dt><dd data-part="risk" data-level="high">Can't be undone, and others will see it</dd>
+              </dl>
+              <div class="plan__body" data-part="who">Hi Claire,
+
+I've kept Thursday at 10:00 for a coffee.
+Does that work for you?
+
+Alex</div>
+            </div>
+            <div class="plan__foot" data-part="confirm">
+              <span class="button button--small">Confirm 2 operations</span>
+              <span class="button button--small button--secondary">Adjust</span>
+              <span class="button button--small button--ghost">Cancel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tour -->
+  <section class="section tour" id="tour" aria-labelledby="tour-title">
+    <div class="wrap">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">The product</p>
+        <h2 id="tour-title">More than a chat box</h2>
+        <p class="lead">These are screens of the real app, filled with sample data.</p>
+      </header>
+
+      <div class="tabs" data-tabs data-reveal>
+        <div class="segmented segmented--wide" role="tablist" aria-label="Product screens">
+          <span class="segmented__pill" aria-hidden="true"></span>
+          <button type="button" role="tab" id="tab-calendar" aria-controls="panel-calendar" aria-selected="true">Calendar</button>
+          <button type="button" role="tab" id="tab-routines" aria-controls="panel-routines" aria-selected="false" tabindex="-1">Automations</button>
+          <button type="button" role="tab" id="tab-missions" aria-controls="panel-missions" aria-selected="false" tabindex="-1">Missions</button>
+          <button type="button" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" tabindex="-1">Memory</button>
+          <button type="button" role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="false" tabindex="-1">Chat</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-calendar" aria-labelledby="tab-calendar">
+          <p class="panel__text"><strong>See where it lands.</strong> Events in a plan appear dashed on your week, before you confirm them.</p>
+          <figure class="frame">
+            <img class="only-light" src="img/calendar-light.webp" width="1600" height="1000" loading="lazy" alt="Week view of the WingMan calendar with a proposed coffee shown as a dashed block on Thursday.">
+            <img class="only-dark" src="img/calendar-dark.webp" width="1600" height="1000" loading="lazy" alt="Week view of the WingMan calendar with a proposed coffee shown as a dashed block on Thursday.">
+          </figure>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-routines" aria-labelledby="tab-routines" hidden>
+          <p class="panel__text"><strong>Write a routine in plain words.</strong> You choose which steps may run on their own, and you can undo what they did.</p>
+          <figure class="frame">
+            <img class="only-light" src="img/routines-light.webp" width="1600" height="1000" loading="lazy" alt="A weekly review automation that adds a summary to a journal note and waits for approval for the rest.">
+            <img class="only-dark" src="img/routines-dark.webp" width="1600" height="1000" loading="lazy" alt="A weekly review automation that adds a summary to a journal note and waits for approval for the rest.">
+          </figure>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-missions" aria-labelledby="tab-missions" hidden>
+          <p class="panel__text"><strong>Hand over a goal with several steps.</strong> It reads, checks and drafts, then stops when it needs your decision.</p>
+          <figure class="frame">
+            <img class="only-light" src="img/missions-light.webp" width="1600" height="1000" loading="lazy" alt="A mission to settle an offsite budget: two steps done, one waiting for approval, one to do.">
+            <img class="only-dark" src="img/missions-dark.webp" width="1600" height="1000" loading="lazy" alt="A mission to settle an offsite budget: two steps done, one waiting for approval, one to do.">
+          </figure>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" hidden>
+          <p class="panel__text"><strong>A memory you can open and edit.</strong> What WingMan learns about you is a set of plain notes, next to your own.</p>
+          <figure class="frame">
+            <img class="only-light" src="img/notes-light.webp" width="1600" height="1000" loading="lazy" alt="A memory note listing scheduling and mail preferences, with preview and edit modes.">
+            <img class="only-dark" src="img/notes-dark.webp" width="1600" height="1000" loading="lazy" alt="A memory note listing scheduling and mail preferences, with preview and edit modes.">
+          </figure>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-chat" aria-labelledby="tab-chat" hidden>
+          <p class="panel__text"><strong>One sentence in, a plan out.</strong> Adjust a step or rewrite the draft before you confirm.</p>
+          <figure class="frame">
+            <img class="only-light" src="img/chat-light.webp" width="1600" height="1375" loading="lazy" alt="The WingMan chat showing a plan with an event and an email, with Confirm, Adjust and Cancel buttons.">
+            <img class="only-dark" src="img/chat-dark.webp" width="1600" height="1375" loading="lazy" alt="The WingMan chat showing a plan with an event and an email, with Confirm, Adjust and Cancel buttons.">
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Everywhere -->
+  <section class="section" aria-labelledby="more-title">
+    <div class="wrap">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">Also inside</p>
+        <h2 id="more-title">Ask it the way that suits you</h2>
+      </header>
+
+      <div class="bento">
+        <article class="tile tile--phone" data-reveal>
+          <div>
+            <h3>In your pocket</h3>
+            <p>An iPhone app, and your phone’s browser.</p>
+          </div>
+          <div class="phones" data-phones>
+            <figure class="phone">
+              <img class="only-light" src="img/phone-chat-light.webp" width="585" height="1266" loading="lazy" alt="WingMan on a phone, ready for a request.">
+              <img class="only-dark" src="img/phone-chat-dark.webp" width="585" height="1266" loading="lazy" alt="WingMan on a phone, ready for a request.">
+            </figure>
+            <figure class="phone">
+              <img class="only-light" src="img/phone-calendar-light.webp" width="585" height="1266" loading="lazy" alt="The WingMan calendar on a phone.">
+              <img class="only-dark" src="img/phone-calendar-dark.webp" width="585" height="1266" loading="lazy" alt="The WingMan calendar on a phone.">
+            </figure>
+          </div>
+        </article>
+
+        <article class="tile tile--voice" data-reveal>
+          <h3>Talk to it</h3>
+          <p>Dictate a request, or call it and have the conversation.</p>
+          <div class="wave" data-wave aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </article>
+
+        <article class="tile tile--telegram" data-reveal>
+          <h3>Text it on Telegram</h3>
+          <p>Link your own bot and approve plans from the chat.</p>
+          <div class="bubbles" data-bubbles aria-hidden="true">
+            <p class="bubble bubble--me">Move my 2pm to Friday</p>
+            <p class="bubble">Friday 11:00 is free. Here is the plan.</p>
+            <p class="bubble bubble--actions"><span>Confirm</span><span>Cancel</span></p>
+          </div>
+        </article>
+
+        <article class="tile" data-reveal>
+          <h3>Tidy the inbox</h3>
+          <p>Label, archive, unsubscribe or move mail to the trash, all from a plan.</p>
+        </article>
+        <article class="tile" data-reveal>
+          <h3>Search the web</h3>
+          <p>It can look something up when your question needs it.</p>
+        </article>
+        <article class="tile" data-reveal>
+          <h3>English or French</h3>
+          <p>The whole app, in the language and theme you pick.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Builder -->
+  <section class="section builder" id="builder" aria-labelledby="builder-title">
+    <div class="wrap">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">Built by one person</p>
+        <h2 id="builder-title">I’m Idir. I built WingMan.</h2>
+        <p class="lead">Product, design and code, from the first commit in September 2026 to the apps you can install, working with AI coding agents.</p>
+      </header>
+
+      <dl class="stats" data-reveal>
+        <div><dt>lines of TypeScript</dt><dd><span data-count="90">90</span>k+</dd></div>
+        <div><dt>automated test cases</dt><dd><span data-count="3500">3,500</span>+</dd></div>
+        <div><dt>commits</dt><dd><span data-count="900">900</span>+</dd></div>
+        <div><dt>mail and calendar providers</dt><dd><span data-count="4">4</span></dd></div>
+      </dl>
+
+      <ul class="points">
+        <li data-reveal>
+          <h3>Plans, never blind writes</h3>
+          <p>Every change is a versioned object. Confirmation targets one version, and execution stops if the data changed underneath.</p>
+        </li>
+        <li data-reveal>
+          <h3>One core, many surfaces</h3>
+          <p>A single TypeScript server behind the web app, the Tauri apps for Mac, Windows and iPhone, the terminal and Telegram.</p>
+        </li>
+        <li data-reveal>
+          <h3>Run for real</h3>
+          <p>A separate instance per person on a server I operate, with encrypted secrets and backups, and builds shipped by CI.</p>
+        </li>
+      </ul>
+
+      <p class="builder__links" data-reveal>
+        <a class="button button--secondary" href="build.html">Read how it’s built</a>
+        <a class="link" href="https://github.com/Idircode">GitHub</a>
+        <a class="link" href="mailto:idir.nimgharen@student-cs.fr">Email me</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap wrap--narrow">
+      <header class="section__head" data-reveal>
+        <h2 id="faq-title">Questions</h2>
+      </header>
+      <div class="faq" data-reveal>
+        <details>
+          <summary>What happens to my mail?</summary>
+          <div><p>WingMan reads it from your provider when it needs it and keeps no copy of your mailbox. It does store your conversations, your plans and their drafts, a calendar cache and your notes. The <a href="privacy.html">privacy page</a> has the details.</p></div>
+        </details>
+        <details>
+          <summary>Which AI sees my messages?</summary>
+          <div><p>The provider whose key you add: Anthropic, OpenAI, Google or DeepSeek. It receives your messages and the content needed to answer. Some requests also go to TypeSafe, a service that helps choose tools and assess risk.</p></div>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <div><p>WingMan is free for now. Your model provider bills you for what you use, so set a spending limit there.</p></div>
+        </details>
+        <details>
+          <summary>Where can I use it?</summary>
+          <div><p>In your browser, and in the apps for Mac, Windows and iPhone. You can also link your own Telegram bot.</p></div>
+        </details>
+        <details>
+          <summary>Where does my voice go?</summary>
+          <div><p>Only if you use voice: your audio and the spoken replies go to ElevenLabs. WingMan does not keep the audio.</p></div>
+        </details>
+        <details>
+          <summary>How do I leave?</summary>
+          <div><p>Disconnect your accounts in Settings, then write to me and I delete your instance.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist -->
+  <section class="section waitlist" id="waitlist" aria-labelledby="waitlist-title">
+    <div class="wrap waitlist__grid">
+      <div class="waitlist__intro" data-reveal>
+        <div class="wingo wingo--lg" data-wingo="listening" data-final-wingo role="img" aria-label="Wingo, the WingMan mascot, listening"></div>
+        <h2 id="waitlist-title">What would you hand over first?</h2>
+        <p class="lead">Leave your email. I invite people in small groups, and your answer helps me decide who comes next.</p>
+      </div>
+
+      <form class="card form" data-waitlist="full" novalidate data-reveal>
+        <div class="field">
+          <label for="full-email">Email <span aria-hidden="true">*</span></label>
+          <input id="full-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="full-status">
+        </div>
+        <fieldset class="field">
+          <legend>Which mail and calendar do you use? <span class="optional">select all that apply</span></legend>
+          <div class="chips">
+            <label><input type="checkbox" name="provider" value="Google"><span>Google</span></label>
+            <label><input type="checkbox" name="provider" value="Microsoft"><span>Microsoft</span></label>
+            <label><input type="checkbox" name="provider" value="iCloud"><span>iCloud</span></label>
+            <label><input type="checkbox" name="provider" value="Yahoo"><span>Yahoo</span></label>
+            <label><input type="checkbox" name="provider" value="Other"><span>Other</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="full-first">What would you hand over first? <span class="optional">optional</span></label>
+          <textarea id="full-first" name="first" rows="3" maxlength="600" placeholder="Scheduling, follow-ups, preparing my week…"></textarea>
+        </div>
+        <div class="field--trap" aria-hidden="true">
+          <label for="full-company">Company</label>
+          <input id="full-company" name="company" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="button button--block" type="submit">Join the waitlist</button>
+        <p class="join__status" id="full-status" role="status" data-status></p>
+        <p class="note">I use this only to choose and contact early users. Write to me and I delete it. <a href="privacy.html#waitlist">Privacy</a></p>
+        <noscript><p class="note">Without JavaScript, write to <a href="mailto:idir.nimgharen@student-cs.fr?subject=WingMan%20waitlist">idir.nimgharen@student-cs.fr</a>.</p></noscript>
+      </form>
+    </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <p><a href="privacy.html">Privacy</a><a href="mailto:idir.nimgharen@student-cs.fr">Contact</a></p>
-  <p>WingMan is an independent project, not affiliated with OpenAI, Anthropic, Google, Microsoft, Yahoo or Apple.</p>
+<footer class="footer">
+  <div class="wrap footer__row">
+    <p class="footer__links">
+      <a href="build.html">How it’s built</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="mailto:idir.nimgharen@student-cs.fr">Contact</a>
+      <a href="https://github.com/Idircode">GitHub</a>
+    </p>
+    <p>Built by Idir Nimgharen. WingMan is an independent project, not affiliated with OpenAI, Anthropic, Google, Microsoft, Yahoo, Apple or Telegram.</p>
+  </div>
 </footer>
 </body>
 </html>

@@ -2,34 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — WingMan</title>
 <meta name="description" content="What WingMan reads, stores and sends to third parties, and how to disconnect.">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
+<script src="app.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top wrap">
-  <a class="brand" href="./" aria-label="WingMan, home">
-    <img class="mascot" src="mascot.svg" alt="" width="49" height="34">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="wordmark-white.svg">
-      <img class="word" src="wordmark.svg" alt="" width="93" height="20">
-    </picture>
-  </a>
-  <nav aria-label="Main">
-    <a href="./">Home</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header class="nav" data-nav>
+  <div class="wrap nav__row">
+    <a class="brand" href="./" aria-label="WingMan, home">
+      <picture class="only-light"><source srcset="mascot.svg" media="(prefers-reduced-motion: reduce)"><img class="brand__mascot" src="wingo.gif" alt="" width="53" height="34"></picture>
+      <picture class="only-dark"><source srcset="mascot.svg" media="(prefers-reduced-motion: reduce)"><img class="brand__mascot" src="wingo-dark.gif" alt="" width="53" height="34"></picture>
+      <img class="brand__word only-light" src="wordmark.svg" alt="" width="93" height="20">
+      <img class="brand__word only-dark" src="wordmark-white.svg" alt="" width="93" height="20">
+    </a>
+    <div class="nav__end">
+      <button class="icon-button" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+        <svg class="only-light" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="only-dark" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="button button--small" href="./#waitlist">Join the waitlist</a>
+    </div>
+  </div>
 </header>
 
 <main id="main" class="wrap">
-<article class="narrow">
+<article class="prose">
   <h1>Privacy</h1>
   <p class="lead">This page describes what WingMan reads, keeps and shares.</p>
-  <p class="status">Last updated: 24 December 2026</p>
+  <p class="status-date">Last updated: 29 December 2026</p>
 
   <h2>Who runs it</h2>
   <p>Each user has a separate WingMan instance on a virtual server rented from OVHcloud and run by the developer of WingMan. Because the developer administers that server, they are technically able to read what is stored on it, including your API keys while the service is running.</p>
@@ -63,7 +70,7 @@
   <h2>What is sent to third parties</h2>
   <ul>
     <li><strong>The AI provider you choose</strong> (OpenAI, Anthropic, Google or DeepSeek): your messages, conversation history, memory notes, and the mail, calendar, note and file content needed to answer. If WingMan searches the web, the search goes through that provider.</li>
-    <li><strong>ElevenLabs or OpenAI, for voice</strong>: your audio for dictation and calls, and the text of spoken replies. In dictation your browser may send audio to them directly.</li>
+    <li><strong>ElevenLabs, for voice</strong>: your audio for dictation and calls, and the text of spoken replies. In dictation your browser may send audio to it directly.</li>
     <li><strong>TypeSafe</strong>, a service that helps choose tools and assess the risk of a plan: your request, conversation history and, to assess a plan, the plan and the information behind it.</li>
     <li><strong>Your mail and calendar providers</strong> (Google, Microsoft, Apple iCloud, Yahoo), as needed to read and apply changes.</li>
     <li><strong>Telegram, only if you link it</strong>: your messages and WingMan’s replies, including plans and the email text in them.</li>
@@ -82,17 +89,25 @@
   <p>Disconnecting clears the calendar cache but does <strong>not</strong> delete your conversations, plans, memory or notes. You can delete conversations, memory notes, notes and automations in the app.</p>
   <p>To have your account and all its data removed, write to the address below. Encrypted backups made earlier may remain on the server; you can ask for them to be deleted too.</p>
 
+  <h2 id="waitlist">The waitlist</h2>
+  <p>If you join it, the developer receives your email address and, if you fill them in, which mail and calendar you use and what you would hand over first. It is used only to choose and contact early users. Write to the address below and it is deleted.</p>
+  <!--waitlist-->
+  <p>The form sends what you type to <strong>Formspree</strong>, which keeps it and emails it to the developer. That service sees your IP address.</p>
+  <!--/waitlist-->
+
   <h2>This website</h2>
-  <p>No cookies, trackers or external scripts or fonts. It is hosted on GitHub Pages, and GitHub may log visitors’ IP addresses.</p>
+  <p>No cookies, trackers or external scripts or fonts. Your light or dark theme choice is kept in your browser. It is hosted on GitHub Pages, and GitHub may log visitors’ IP addresses.</p>
 
   <h2 id="contact">Contact</h2>
   <p><a href="mailto:idir.nimgharen@student-cs.fr">idir.nimgharen@student-cs.fr</a></p>
 </article>
 </main>
 
-<footer class="wrap">
-  <p><a href="./">Home</a></p>
-  <p>WingMan is an independent project. It is not affiliated with or endorsed by OpenAI, Anthropic, Google, Microsoft, Yahoo or Apple.</p>
+<footer class="footer">
+  <div class="wrap footer__row">
+    <p class="footer__links"><a href="./">Home</a><a href="build.html">How it’s built</a><a href="#contact">Contact</a></p>
+    <p>WingMan is an independent project. It is not affiliated with or endorsed by OpenAI, Anthropic, Google, Microsoft, Yahoo, Apple or Telegram.</p>
+  </div>
 </footer>
 </body>
 </html>
