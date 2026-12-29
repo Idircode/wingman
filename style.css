@@ -259,9 +259,9 @@ textarea.plan__body { width: 100%; resize: vertical; background: var(--bg); colo
 .tabs { display: flex; flex-direction: column; align-items: center; }
 .segmented--wide button { min-height: 44px; padding: 0 20px; font-size: 0.9375rem; }
 .panel { width: 100%; }
-.panel__text { width: fit-content; max-width: min(100%, 36em); margin: 24px auto; padding: 14px 22px; border: 1.5px dashed transparent; border-radius: var(--radius); text-align: center; color: var(--muted); }
+.panel__text { margin: 24px auto; max-width: 34em; min-height: 3.2em; text-align: center; color: var(--muted); }
 /* Drawn like a proposed event in the app's calendar: dashed and hatched. */
-.panel__text--planned { border-color: var(--accent); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, transparent) 0 7px, transparent 7px 14px); }
+.planned { display: inline-block; padding: 0 7px; border: 1.5px dashed var(--accent); border-radius: 7px; line-height: 1.45; color: var(--text); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, transparent) 0 4px, transparent 4px 8px); }
 .panel__text strong { color: var(--text); }
 .frame { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-high); aspect-ratio: 16 / 10; }
 .frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
